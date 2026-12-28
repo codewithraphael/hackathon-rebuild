@@ -1,5 +1,5 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -34,41 +34,46 @@ class DataLoader:
         self.test_extra = {}
 
     def load_main_data(self):
-        print("loading main dataset")
+        print('loading main dataset')
 
         self.train = pd.read_csv(TRAIN_FILE)
         self.test = pd.read_csv(TEST_FILE)
         self.sample_submission = pd.read_csv(SAMPLE_SUBMISSION_FILE)
 
-        print("main data loaded successfully")
+        print('main data loaded successfully')
 
-        return self.train, self.test, self.sample_submission
+        return (
+            self.train,
+            self.test,
+            self.sample_submission,
+        )
 
     def load_supplementary_data(self, split):
-        if split == "train":
+        if split == 'train':
             folder = TRAIN_EXTRA_DIR
-        elif split == "test":
+        elif split == 'test':
             folder = TEST_EXTRA_DIR
         else:
-            raise ValueError("split must be either train or test")
+            raise ValueError('split must be either train or test')
 
         datasets = {}
 
-        print(f"loading {split} supplementary datasets")
+        print(f'loading {split} supplementary datasets')
 
         for filename in SUPPLEMENTARY_FILES:
             filepath = folder / filename
 
             if not filepath.exists():
-                raise FileNotFoundError(f"dataset not found: {filepath}")
+                raise FileNotFoundError(f'dataset not found: {filepath}')
 
             name = Path(filename).stem
             datasets[name] = pd.read_csv(filepath)
 
-            print(f"{name}: {datasets[name].shape}")
+            print(f'{name}: {datasets[name].shape}')
 
-        if split == "train":
+        if split == 'train':
             self.train_extra = datasets
         else:
             self.test_extra = datasets
+
         return datasets
