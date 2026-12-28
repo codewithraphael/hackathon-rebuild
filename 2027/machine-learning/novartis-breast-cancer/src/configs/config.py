@@ -2,7 +2,7 @@ from pathlib import Path
 
 ''' project root directory '''
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 ''' data directories '''
 
